@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>생기부 수합 모음집 설명서</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 앱과 같은 주황 띠 + 종이색 바탕, 한 줄 기둥(860px)에 역할별 장(章)을 차례로. 그림은 기둥 폭 그대로 */
+:root{
+  --paper:#fbf5ec; --card:#fffdf9; --soft:#f3e9da; --line:#e0d2bf;
+  --ink:#1c130d; --muted:#6f604f; --orange:#e8521f; --deep:#b23a17;
+  --green:#0a6b52; --blue:#2f6fb0; --violet:#7a4bbf; --red:#c8321f; --yellow:#fff4cf; --yline:#ecd590;
+  --on-orange:#ffffff;
+  --sans:'IBM Plex Sans KR','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#17110d; --card:#211913; --soft:#2b2119; --line:#3d3027;
+  --ink:#f4ebdf; --muted:#b9a894; --orange:#e8521f; --deep:#ff8a5c;
+  --green:#3fb894; --blue:#7fb2ea; --violet:#b592ec; --red:#ff7b66; --yellow:#3a3018; --yline:#6b5a2a;
+  --on-orange:#ffffff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#17110d; --card:#211913; --soft:#2b2119; --line:#3d3027;
+  --ink:#f4ebdf; --muted:#b9a894; --orange:#e8521f; --deep:#ff8a5c;
+  --green:#3fb894; --blue:#7fb2ea; --violet:#b592ec; --red:#ff7b66; --yellow:#3a3018; --yline:#6b5a2a;
+  --on-orange:#ffffff; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--deep)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px}
+
+/* 머리 */
+.hero{background:var(--orange);color:var(--on-orange);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 44px);padding-bottom:40px}
+.hero .eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;opacity:.92}
+.hero h1{font-size:clamp(30px,6vw,44px);line-height:1.2;margin:8px 0 14px;text-wrap:balance;font-weight:700}
+.hero p{margin:0;font-size:clamp(17px,2.6vw,20px);max-width:36em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.facts li{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:3px 14px;font-size:15px;font-weight:500}
+
+/* 목차 */
+.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1.5px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.toc a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:6px 12px;border-radius:999px}
+.toc a:hover{background:var(--soft)}
+
+main{padding-block:12px 80px}
+section{padding-top:36px}
+h2{font-size:clamp(24px,4vw,30px);line-height:1.3;margin:0 0 6px;text-wrap:balance}
+.who{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--deep);margin-bottom:4px}
+.lead{color:var(--muted);margin:0 0 18px}
+h3{font-size:20px;margin:30px 0 8px;text-wrap:balance}
+p{margin:0 0 12px}
+
+/* 그림 */
+figure{margin:14px 0 22px}
+figure .frame{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+figcaption{font-size:15px;color:var(--muted);margin-top:8px}
+figcaption b{color:var(--ink)}
+.pair{display:grid;grid-template-columns:1.9fr 1fr;gap:14px;align-items:start}
+.pair>*{min-width:0}
+.phone .frame{border-radius:26px;border-width:6px;border-color:var(--ink)}
+
+/* 전후 비교 */
+.compare{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.compare>div{padding:12px 16px;border-bottom:1px solid var(--line);min-width:0}
+.compare>div:nth-last-child(-n+2){border-bottom:0}
+.compare .h{background:var(--soft);font-weight:700;font-size:14px;letter-spacing:.04em}
+.compare .now{color:var(--muted);border-right:1px solid var(--line)}
+
+/* 흐름 */
+.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:f}
+.flow li{counter-increment:f;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.flow li::before{content:counter(f);display:flex;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font-weight:700;font-size:15px;align-items:center;justify-content:center;margin-bottom:8px}
+.flow b{display:block;font-size:13px;color:var(--deep);letter-spacing:.04em}
+.flow span{font-size:15.5px;line-height:1.6;display:block;margin-top:2px}
+
+/* 단계 */
+ol.steps{list-style:none;padding:0;margin:8px 0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:8px 0 8px 42px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+
+.key{display:inline-block;padding:0 8px;border-radius:6px;font-weight:700;font-size:15px;white-space:nowrap}
+.key.y{background:var(--yellow);border:1px solid var(--yline)}
+.key.r{color:var(--red);border:1.5px solid var(--red)}
+.btnlike{display:inline-block;border:1.5px solid var(--ink);border-radius:8px;padding:0 8px;font-weight:700;font-size:15px;white-space:nowrap}
+.note{background:var(--yellow);border:1.5px solid var(--yline);border-radius:12px;padding:12px 16px;margin:14px 0}
+.tip{border-left:4px solid var(--green);padding:4px 0 4px 14px;margin:14px 0}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+.tbl{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px;background:var(--card);margin:12px 0}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:var(--soft);font-size:14px}
+td:first-child{font-weight:700;white-space:nowrap}
+table.roles{min-width:760px;font-size:15px}
+.note-s{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--muted)}
+.checked{background:var(--card);border:1.5px solid var(--green);border-radius:14px;padding:14px 18px;margin:18px 0}
+.checked>b{color:var(--green);font-size:16.5px}
+.checked p{margin:6px 0}
+.checked ul{margin:6px 0 0;padding-left:20px}
+.checked li{margin:3px 0}
+
+.bytes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.bytes span{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px}
+.bytes b{font-variant-numeric:tabular-nums}
+
+footer{border-top:1.5px solid var(--line);padding-block:20px 60px;color:var(--muted);font-size:14px}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  table.roles{min-width:0}
+  table.roles tr:first-child{display:none}
+  table.roles tr{display:block;border-bottom:1.5px solid var(--line);padding:6px 0}
+  table.roles tr:last-child{border-bottom:0}
+  table.roles td{display:block;border:0;padding:4px 14px}
+  table.roles td:first-child{font-size:17px;padding-top:8px}
+  table.roles td:not(:first-child)::before{content:attr(data-label);display:block;font-size:13px;font-weight:700;color:var(--muted)}
+  .pair{grid-template-columns:1fr}
+  .phone{max-width:300px}
+  .flow{grid-template-columns:1fr 1fr}
+  .compare{grid-template-columns:1fr}
+  .compare .now{border-right:0}
+  .compare .h.now{display:none}
+  .compare .h:not(.now){display:none}
+  .compare .now::before{content:'지금  ';font-weight:700;font-size:13px;color:var(--muted)}
+  .compare>div:not(.now):not(.h)::before{content:'바뀌면  ';font-weight:700;font-size:13px;color:var(--deep)}
+  .compare>div:nth-last-child(2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:420px){.flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">설명서 · 담임 · 부서 · 창체 시수 · 관리자</div>
+  <h1>생기부 수합 모음집</h1>
+  <p>부서마다 따로 오던 생기부 문구를, 담임은 우리 반 학생별로 한 화면에서 봅니다. 문구가 오기 전부터 누가 어느 행사에 참여했는지, 영역별로 몇 바이트인지까지요.</p>
+  <ul class="facts">
+    <li>구글 시트 + 웹앱</li><li>설치 15분 안팎</li><li>비용 없음</li><li>휴대폰에서도</li><li>나이스 바이트 기준</li><li>창체 시수 맞추기</li>
+  </ul>
+</div></header>
+
+<nav class="toc" aria-label="차례"><div class="wrap">
+  <a href="#why">왜 쓰나</a><a href="#flow">흐름</a><a href="#homeroom">담임</a><a href="#dept">부서</a><a href="#chs">창체 시수</a><a href="#bytes">바이트</a><a href="#admin">설치</a><a href="#safe">권한·보안</a><a href="#faq">묻고 답하기</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="why">
+  <h2>학기 말 생기부, 이렇게 바뀝니다</h2>
+  <p class="lead">부서는 하던 대로 행사를 챙기고, 담임은 기다리지 않고 미리 봅니다.</p>
+  <div class="compare">
+    <div class="h now">지금</div><div class="h">생기부 수합 모음집을 쓰면</div>
+    <div class="now">부서마다 메신저·파일로 문구를 보내고, 담임이 학생별로 다시 옮겨 붙인다</div>
+    <div>부서가 행사에 학생을 넣으면 담임 화면에 그 학생 기록으로 바로 뜬다</div>
+    <div class="now">문구가 오기 전에는 우리 반 아이가 어디에 참여했는지 모른다</div>
+    <div>행사를 만든 날부터 <span class="key y">문구 아직</span>·<b>예정</b>으로 먼저 보인다</div>
+    <div class="now">바이트를 하나하나 세고, 넘치면 부서에 다시 연락한다</div>
+    <div>영역별 합계가 저절로 나오고, 한도를 넘으면 <span class="key r">빨간 칸</span>으로 표시된다</div>
+    <div class="now">활동 사진·계획서는 따로 받아서 따로 보관한다</div>
+    <div>행사에 붙여 두면 담임이 기록 옆 📎를 눌러 바로 본다</div>
+  </div>
+</section>
+
+<section id="flow">
+  <h2>한눈에 보는 흐름</h2>
+  <p class="lead">모든 자료는 학교 구글 시트 한 장에 모입니다. 선생님들은 웹앱 주소로 들어와 자기 몫만 봅니다.</p>
+  <ol class="flow">
+    <li><b>관리자 · 한 번</b><span>시트를 만들고 학생명단·교사명단을 붙여넣는다</span></li>
+    <li><b>부서 · 학년초부터</b><span>행사를 만들고 참여 학생을 넣는다(이름만 붙여넣어도 됨)</span></li>
+    <li><b>부서 · 활동 뒤</b><span>학생별 문구를 채우고 사진·계획서 같은 증빙을 올린다</span></li>
+    <li><b>담임 · 언제든</b><span>우리 반 학생별로 모아 보고, 바이트를 맞춰 나이스에 옮긴다</span></li>
+  </ol>
+  <figure style="max-width:400px"><div class="frame"><a href="img/01_로그인.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/01_로그인.png" alt="웹앱 들어가기 화면. 이름과 접속 코드 칸, 들어가기 단추, 로그인 없이 바이트 계산기만 쓰기 단추." loading="lazy"></a></div>
+  <figcaption>선생님들은 웹앱 주소를 열고 <b>이름과 접속 코드</b>를 넣어 들어와요. 들어오면 역할에 맞는 화면이 열려요.</figcaption></figure>
+  <div class="tip">문구는 나중에 채워도 됩니다. 행사와 학생만 넣어 두면 담임 화면에 ‘문구 아직’으로 먼저 보여서, 담임은 그 학생에게 어떤 기록이 올지 미리 감안할 수 있어요.</div>
+</section>
+
+<section id="homeroom">
+  <span class="who">담임 선생님</span>
+  <h2>우리 반을 모아 보기</h2>
+  <p class="lead">웹앱에 들어오면 우리 반 화면이 먼저 열립니다. 다른 반 학생은 보이지 않아요. (그림을 누르면 크게 열려요.)</p>
+
+  <h3>목록: 학생마다 어떤 행사에 참여했나</h3>
+  <figure><div class="frame"><a href="img/02_우리반_목록.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/02_우리반_목록.png" alt="2학년 7반 담임 화면. 학생 25명, 참여 기록 127건, 문구 아직 55건, 한도 넘은 학생 1명이 위에 요약되고, 학생마다 참여한 행사와 문구가 영역 색으로 나온다." loading="lazy" width="2200" height="1640"></a></div>
+  <figcaption><b>맨 위 숫자</b>로 우리 반 상황을 먼저 봅니다. 학생 이름 옆에는 영역별 건수와 바이트(예: 자율·자치 2건 522/1,500B)가 붙어요. 영역 단추로 걸러 보고, ‘문구 아직’만 골라 볼 수도 있어요.</figcaption></figure>
+
+  <h3>한눈에: 학생 × 영역 표</h3>
+  <figure><div class="frame"><a href="img/03_우리반_한눈에.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/03_우리반_한눈에.png" alt="학생과 영역을 가로세로로 놓은 표. 이소율 학생의 자율·자치 칸이 5건 1,615B로 빨갛게 표시되어 있다." loading="lazy" width="2200" height="1640"></a></div>
+  <figcaption>칸마다 건수와 바이트, 한도 대비 막대가 있어요. <span class="key r">빨간 칸</span>은 들어온 문구만 더해도 한도를 넘은 곳이에요. ‘문구 아직 2’처럼 아직 안 온 기록 수도 함께 보여요.</figcaption></figure>
+
+  <h3>학생별: 영역마다 모아서 다듬기</h3>
+  <div class="pair">
+    <figure><div class="frame"><a href="img/04_학생별.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/04_학생별.png" alt="3번 이소율 학생 화면. 자율·자치활동 1,615/1,500바이트, 115바이트 넘음이 빨간 글씨로 표시되고, 그 아래 행사별 문구가 이어진다." loading="lazy" width="2200" height="1640"></a></div>
+    <figcaption>영역마다 바이트 막대와 <b>“115바이트 넘음”</b> 같은 안내가 나와요. <span class="btnlike">문구 모아 복사</span>를 누르면 그 영역 문구가 한 번에 복사돼서 다듬기 편해요. <span class="btnlike">뒤 번호 ▶</span>로 다음 학생으로 넘어가요.</figcaption></figure>
+    <figure class="phone"><div class="frame"><a href="img/12_휴대폰_학생별.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/12_휴대폰_학생별.png" alt="같은 학생별 화면을 휴대폰 크기로 본 모습." loading="lazy" width="1170" height="2532"></a></div>
+    <figcaption>휴대폰에서도 같은 화면이에요.</figcaption></figure>
+  </div>
+
+  <h3>증빙 자료 보기</h3>
+  <figure><div class="frame"><a href="img/05a_증빙목록.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/05a_증빙목록.png" alt="증빙 자료 창. 전공 탐색 소논문 프로그램, 권시우. 소논문_중간발표.jpg(행사 전체)와 소논문_계획서.pdf(권시우 학생 자료)가 있다." loading="lazy" width="1760" height="548"></a></div>
+  <figcaption>기록 옆 <b>📎 증빙</b>을 누르면 그 행사의 자료가 나와요. ‘행사 전체’ 자료와 그 학생만의 자료가 함께 보여요.</figcaption></figure>
+  <figure><div class="frame"><a href="img/05b_증빙사진.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/05b_증빙사진.png" alt="증빙 사진을 연 모습. 소논문 중간 발표 슬라이드(가상 자료)가 크게 보인다." loading="lazy" width="2200" height="1640"></a></div>
+  <figcaption>사진은 바로 크게 보이고, 문서(PDF·한글·오피스)는 내려받아 열어요.</figcaption></figure>
+</section>
+
+<section id="dept">
+  <span class="who">부서 선생님</span>
+  <h2>행사 만들고 학생 넣기</h2>
+  <p class="lead">우리 부서 행사만 고칠 수 있어요. 같은 부서 선생님끼리는 서로의 행사를 고칠 수 있어서, 담당이 바뀌어도 이어서 쓰면 됩니다.</p>
+
+  <figure><div class="frame"><a href="img/06_행사목록.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/06_행사목록.png" alt="진로진학부 윤재석 선생님의 행사 화면. 행사 만들기, 여러 개 한 번에 등록 단추와 달별 행사 목록, 행사마다 문구가 들어온 수(예: 문구 13/50)가 보인다." loading="lazy" width="2200" height="1640"></a></div>
+  <figcaption>행사는 달별로 정리되고, 행사마다 <b>문구가 몇 명분 들어왔는지</b>(문구 13 / 50) 막대로 보여요. 아직 하지 않은 행사는 ‘예정’ 표시가 붙어요.</figcaption></figure>
+
+  <h3>1. 행사 만들기</h3>
+  <figure><div class="frame"><a href="img/07a_새행사_입력.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/07a_새행사_입력.png" alt="새 행사 입력 칸. 행사명, 영역(진로활동), 부서, 담당 교사, 날짜, 상태, 대상, 공통 문구, 메모." loading="lazy"></a></div>
+  <figcaption><b>영역</b>(자율·동아리·진로…)을 골라 두면 담임 화면에서 그 영역 바이트로 더해져요. 대상을 <b>‘2학년 전체’</b>로 고르면 학생명단의 2학년이 저절로 들어가요. 모두에게 같은 문구라면 <b>공통 문구</b> 칸 하나로 끝나요.</figcaption></figure>
+
+  <h3>2. 참여 학생 넣기: 붙여넣기</h3>
+  <figure><div class="frame"><a href="img/07b_참여학생.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/07b_참여학생.png" alt="참여 학생 칸. 붙여넣기 상자와 명단에 넣기, 엑셀·CSV 파일 불러오기 단추. 아래에 20703 이소율(개별 문구 72B), 20708 황승현이 들어가 있다." loading="lazy"></a></div>
+  <figcaption>엑셀이나 구글 시트에서 <b>학번</b>, <b>이름</b>, 또는 <b>학번·이름·문구</b> 열을 복사해 붙여넣고 <span class="btnlike">명단에 넣기</span>. 학번이 없으면 이름으로 찾고, 명단에 없는 이름은 “못 찾은 이름”으로 알려 줘요. 문구 칸은 비워 둬도 돼요.</figcaption></figure>
+
+  <h3>3. 엑셀 파일 그대로 불러오기</h3>
+  <figure><div class="frame"><a href="img/08_엑셀불러오기.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/08_엑셀불러오기.png" alt="파일에서 불러오기 창. 3번째 줄 머리글, 학년·반·번호·성명·특기사항 열을 알아서 맞추고, 학생별 문구와 바이트, 확인(좋아요 / 학생명단에 없음)을 보여 준다." loading="lazy" width="1760" height="1296"></a></div>
+  <figcaption>담당 선생님이 쓰던 엑셀을 그대로 올리면 <b>머리글 줄과 학년·반·번호·이름·문구 열을 알아서 찾아요</b>. 틀리면 위 칸에서 고르면 되고, 명단에 없는 학생은 빨갛게 걸러져 들어가지 않아요.</figcaption></figure>
+
+  <h3>4. 증빙 자료 올리기</h3>
+  <figure><div class="frame"><a href="img/09_증빙올리기.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/09_증빙올리기.png" alt="증빙 자료 칸. 대상(행사 전체 또는 학생) 고르기, 메모, 파일 올리기 단추. 소논문_중간발표.jpg(행사 전체)와 소논문_계획서.pdf(20702 권시우)가 올라가 있다." loading="lazy" width="2120" height="572"></a></div>
+  <figcaption>행사를 저장한 뒤 맨 아래 <b>증빙 자료</b>에서 올려요. 왼쪽 칸에서 <b>‘행사 전체’</b>나 <b>특정 학생</b>을 고르고 <span class="btnlike">파일 올리기</span>. 큰 사진은 저절로 줄여서 올라가고, 파일 하나는 10MB까지예요.</figcaption></figure>
+
+  <h3>동아리·진탐아 배정표처럼 여러 행사가 섞인 명단을 한 번에</h3>
+  <figure><div class="frame"><a href="img/20_여러행사넣기.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/20_여러행사넣기.png" alt="명단 하나로 여러 행사 넣기 창. 학번·이름·진탐아 반·지도교사·활동 내용 칸을 알아서 맞추고, 환경과학반 2명(담당 서지아)과 로봇공학반 1명(담당 강유라)은 새로 만들기, 이미 있는 소논문 행사에는 더하기로 미리 보여 준다." loading="lazy"></a></div>
+  <figcaption>[행사] → <span class="btnlike">명단 하나로 여러 행사 넣기</span>. 학번·이름과 함께 <b>행사 이름 칸</b>(동아리명, 진탐아 반 등)과 <b>담당 교사 칸</b>(지도교사)이 있는 명단을 붙여 넣거나 엑셀 파일로 올리면, 행사별로 나눠서 넣어요. 같은 부서에 같은 이름의 행사가 있으면 그 행사에 학생을 더하고, 없으면 새로 만들어요. 학생명단에 없는 학생은 빼고, 칸이 틀리면 직접 고르면 돼요.</figcaption></figure>
+
+  <h3>학년초: 여러 행사를 한 번에</h3>
+  <figure><div class="frame"><a href="img/10_여러개등록.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/10_여러개등록.png" alt="여러 행사 한 번에 등록 창. 행사명·영역·부서·날짜·대상·상태·담당 교사 순서로 붙여넣은 3줄이 표로 확인되고, 진탐아 두 반의 담당이 서지아·강유라 선생님으로 들어가 있다." loading="lazy" width="1760" height="1192"></a></div>
+  <figcaption>학사일정 표에서 <b>행사명 · 영역 · 부서 · 날짜 · 대상 · 상태 · 담당 교사</b> 열을 복사해 붙여넣으면 한 해 행사가 ‘예정’으로 한꺼번에 들어가요. 영역은 ‘진로’처럼 앞글자만 써도 돼요. 진탐아·동아리처럼 선생님마다 한 반씩 맡으면 <b>담당 교사</b> 칸에 그 선생님 이름을 적어 두세요. 그 선생님은 부서에 없어도 자기 행사만 열어 문구를 쓰고, 부서는 모든 반을 모아 봐요.</figcaption></figure>
+</section>
+
+<section id="chs">
+  <span class="who">담임 선생님 · 학년부</span>
+  <h2>창체 시수 맞추기</h2>
+  <p class="lead">부서에서 보내 주는 창체 누가기록표(표 모양은 학교마다 달라도 돼요)를 한 번 붙여 넣으면, 담임은 <b>우리 반 창체 시간</b>만 정하고 학사일정으로 밀린 주만 고친 뒤, 학생마다 <b>참여한 창체만 체크</b>해요. 영역별 시수는 저절로 더해져요.</p>
+
+  <h3>1. 학년부: 누가기록표를 그대로 붙여 넣기</h3>
+  <figure><div class="frame"><a href="img/19_창체_누가기록표.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/19_창체_누가기록표.png" alt="창체 일정 관리 화면. 누가기록표에서 복사한 줄을 붙여 넣고 읽어 보기를 누르자, 주마다 창체A(1시간)와 금5·6 일정이 영역·시간·활동으로 나뉘어 표로 보인다. 시험 주는 빠져 있다." loading="lazy"></a></div>
+  <figcaption>누가기록표를 <b>칸 이름이 있는 머리줄과 그 위 제목 줄까지</b> 함께 복사해 붙여 넣고 <span class="btnlike">읽어 보기</span>. 학교마다 표 모양이 달라도 <b>칸 이름</b>(월·주·일·기간·영역·시간·시수·활동 내용·활동명·비고)을 보고 찾아요. 그림은 활동 칸이 두 묶음인 학교 예시예요. 묶음마다 제목(창체A, &lt;금5,6&gt;)이 시간대 이름이 되고, ‘자율(주 1시간)’ 같은 안내는 그 묶음의 기본 영역·시간으로, ‘&lt;금5,6&gt;’처럼 요일·교시가 적혀 있으면 학년 기본 시간으로 들어가요. ‘29~7/3’처럼 달을 넘는 주, 한 칸에 두 활동(자율(봉사) 1 / 자율 1)도 알아서 나누고, 시험 주(***)는 건너뛰어요. 칸 이름이 전혀 달라 알아서 못 읽으면 <span class="btnlike">칸 직접 고르기</span>로 칸마다 날짜·주 / 활동 / 영역 / 시간을 골라 주면 돼요. 날짜를 아는 일정은 한 줄에 <b>날짜 · 교시 · 영역 · 시간 · 활동</b>으로 넣어도 돼요.</figcaption></figure>
+
+  <h3>2. 담임: 우리 반 창체 시간을 정하고, 밀린 주만 고치기</h3>
+  <figure><div class="frame"><a href="img/16_창체_우리반일정.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/16_창체_우리반일정.png" alt="우리 반 창체 일정 화면. 위에 우리 반 창체 시간(창체A 화 6교시, 금5·6 금 5-6교시)이 있고, 아래에 3월 창체가 날짜·교시와 함께 나온다. 3.10.(화) 도서관 이용 교육을 3월 12일 3교시로 옮기는 입력 칸이 열려 있다." loading="lazy"></a></div>
+  <figcaption>창체A처럼 반마다 요일이 다른 시간만 <b>한 번</b> 정하면(예: 화 6교시) 모든 주의 날짜가 저절로 잡혀요. 금5·6은 학년 기본값으로 이미 들어가 있어요. 현장체험학습·학급 행사로 <b>그 주 창체가 다른 날로 밀렸으면</b> <span class="btnlike">바꾸기</span>로 실제 한 날을 적고, 아예 못 했으면 <span class="btnlike">우리 반은 안 함</span>. 바꾼 것은 우리 반에만 들어가요.</figcaption></figure>
+
+  <h3>3. 담임: 학생마다 참여한 창체만 체크</h3>
+  <figure><div class="frame"><a href="img/17_창체_학생체크.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/17_창체_학생체크.png" alt="2번 권시우 학생의 창체 체크 화면. 자율·자치 26/26시간, 동아리 6/6시간, 진로 6/8시간(빨간색), 합계 38/40시간. 3.20.(금) 진로 흥미 검사만 체크가 꺼져 있고 출결: 빠짐 표시가 붙어 있다." loading="lazy"></a></div>
+  <figcaption>처음엔 모두 체크돼 있어요. 이 학생이 <b>빠진 창체만 체크를 끄면</b> 그 시간이 빠지고, 위에 영역별 합계(진로 6 / 8시간)가 바로 바뀌어요. <span class="btnlike">빠진 것</span>·<span class="btnlike">확인 필요</span> 단추로 걸러 볼 수 있고, 직접 고친 창체는 <span class="btnlike">자동으로</span>를 누르면 되돌아가요.</figcaption></figure>
+
+  <h3>출결은 넣고 싶을 때만</h3>
+  <figure><div class="frame"><a href="img/18_창체_출결.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/18_창체_출결.png" alt="출결 칸. 3.20.(금) 결석 하루 종일 질병이 들어가 있고, 날짜·종류(결석)·교시·사유를 넣는 칸과 넣기 단추가 있다." loading="lazy"></a></div>
+  <figcaption>체크를 하나씩 끄는 대신 <b>창체가 있던 날의 출결</b>만 넣어도 돼요. <b>결석</b>은 그날 창체가 모두 빠지고, <b>지각·조퇴·결과</b>는 적은 교시가 창체 교시와 겹칠 때만 빠져요(6-7교시 조퇴면 5·6교시 창체 중 1시간만). 교시를 모르면 빼지 않고 <span class="key y">확인 필요</span>로만 표시해요. 나이스 출결 표를 복사해 반 전체를 <span class="btnlike">출결 한꺼번에 넣기</span>로 붙여 넣을 수도 있어요. 칸마다 학번(번호·이름)·날짜·종류·교시·사유를 알아서 맞추고, 틀리면 칸마다 골라요.</figcaption></figure>
+
+  <h3>4. 반 시수표로 마무리</h3>
+  <figure><div class="frame"><a href="img/15_창체_시수표.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/15_창체_시수표.png" alt="2학년 7반 창체 시수표. 우리 반 계획 시수 40시간, 창체 일정 28개, 우리 반만 바꾼 일정 1, 확인 필요 1. 학생마다 자율·자치, 동아리, 진로, 합계, 빠진 시간이 나오고 계획보다 빠진 칸에 빨간 숫자가 붙어 있다." loading="lazy"></a></div>
+  <figcaption>학생 × 영역 표로 반 전체를 한 번에 봐요. 계획보다 빠진 칸은 <span class="key r">빨간 숫자</span>(−2)로 보이고, 줄을 누르면 그 학생 체크 화면으로 가요. <span class="btnlike">시수표 내려받기 (CSV)</span>로 엑셀에서 열어 나이스 입력 때 옆에 두고 보면 돼요.</figcaption></figure>
+  <p class="note-s">창체 시수와 출결은 그 반을 볼 수 있는 선생님(담임은 자기 반, 학년부는 그 학년, 관리자)만 봐요. 부서 교사 화면에는 창체 시수 메뉴가 없어요. 창체 일정 넣기·지우기는 학년부와 관리자만 할 수 있어요.</p>
+</section>
+
+<section id="bytes">
+  <span class="who">누구나</span>
+  <h2>나이스 바이트 계산</h2>
+  <p class="lead">로그인 화면의 ‘로그인 없이 바이트 계산기만 쓰기’로 접속 코드 없이도 쓸 수 있어요. 붙여넣은 글은 저장되지 않아요.</p>
+  <div class="bytes">
+    <span>한글 1자 <b>3</b>바이트</span><span>영문·숫자·띄어쓰기 <b>1</b>바이트</span><span>줄바꿈 <b>2</b>바이트</span><span>한도 = 글자 수 × <b>3</b></span>
+  </div>
+  <figure><div class="frame"><a href="img/11_바이트계산.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/11_바이트계산.png" alt="바이트 계산 화면. 행동특성 및 종합의견 300자(900바이트) 한도에 927바이트, 27바이트 넘음. 아래에 한도를 넘는 끝부분이 빨간 글씨로 표시된다." loading="lazy" width="2200" height="1640"></a></div>
+  <figcaption>한도를 넘으면 <b>어디부터 넘는지</b> 빨간 글씨로 보여 줘요. 가운뎃점(·)이나 ‘ ’ 같은 특수문자는 글자 코드에 따라 2~3바이트로 세요. 입력 직전에는 나이스 화면의 바이트 표시로 한 번 더 확인하세요.</figcaption></figure>
+</section>
+
+<section id="admin">
+  <span class="who">관리자(설치 담당 한 분)</span>
+  <h2>설치와 첫 준비</h2>
+  <p class="lead">학교에서 한 분이 15분 안팎 들이면 됩니다. 구글 계정만 있으면 되고, 자료는 사본을 만든 선생님의 구글 드라이브에만 저장돼요.</p>
+  <ol class="steps">
+    <li><a href="https://docs.google.com/spreadsheets/d/1i8xBFIB0bKpcas5l8JOCgxWu8P8suKLzsyq81FlTAD8/copy" target="_blank" rel="noopener"><b>‘사본 만들기’ 링크</b></a>를 학교 구글 계정으로 열고 [사본 만들기]를 눌러요. 코드까지 들어 있는 시트가 내 드라이브에 생겨요.</li>
+    <li>시트 위쪽 <b>[생기부 수합] 메뉴 → [처음 설정하기 (가상 예시 넣기)]</b>. 접속 코드는 이때 학교마다 새로 만들어져요. 처음 한 번 뜨는 권한 창에서 [고급] → [이동] → [허용]을 눌러요.</li>
+    <li>가상 학생 50명·행사 12개·2학년 창체 일정으로 먼저 둘러보고, 메뉴 <b>[가상 예시 지우기]</b>.</li>
+    <li><b>학생명단</b>(학번 5자리·이름)과 <b>교사명단</b>(이름·역할·학년·반·부서)을 붙여넣고, 메뉴 <b>[빈 행사번호·접속 코드 채우기]</b>로 선생님별 접속 코드를 만들어요.</li>
+    <li>시트의 <b>[확장 프로그램] → [Apps Script]</b> → <b>[배포] → [새 배포] → 유형 ‘웹 앱’</b>. 다음 사용자로 실행은 <b>나</b>, 액세스 권한은 <b>모든 사용자</b>로 배포해요. 웹앱 주소는 다 같이, 접속 코드는 선생님마다 따로 전해요.</li>
+  </ol>
+  <p>영역 이름·글자 수 한도·부서 이름은 학교마다 달라서 <b>설정 탭</b>에서 고치게 되어 있어요. 교과 세특처럼 과목마다 한도가 다르면 ‘세특-국어’처럼 나눠 적으면 돼요.</p>
+
+  <h3>시트만으로도 볼 수 있어요</h3>
+  <div class="pair">
+    <figure><div class="frame"><a href="img/13_시트_반별보기.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/13_시트_반별보기.png" alt="구글 시트의 반별보기 탭. 학년 2, 반 7을 고르면 학번순으로 영역·행사명·부서·날짜·상태가 나오고, 문구가 아직 없는 줄은 노랗게 칠해져 있다." loading="lazy" width="800" height="656"></a></div>
+    <figcaption><b>반별보기</b> 탭: 노란 칸에서 학년·반을 고르면 학번순으로 나와요. 노란 줄은 문구가 아직 없는 기록이에요.</figcaption></figure>
+    <figure><div class="frame"><a href="img/14_시트_글자수점검.png" target="_blank" rel="noopener" title="크게 보기"><img src="img/14_시트_글자수점검.png" alt="구글 시트의 글자수점검 탭. 학생 × 영역 건수와 바이트 표에서 이소율 학생의 자율·자치 1,615 칸이 빨갛다." loading="lazy" width="800" height="656"></a></div>
+    <figcaption><b>글자수점검</b> 탭: 빨간 칸이 한도를 넘은 곳이에요.</figcaption></figure>
+  </div>
+  <p class="tip">시트에는 학생명단·교사명단·설정·행사·참여·증빙, 창체 시수 탭 5개(창체일정·창체시간표·창체반변경·창체출결·창체조정)와 보기 탭(반별보기·학생별보기·글자수점검·바이트계산)이 있어요. 보기 탭은 모두 수식이라 손댈 곳이 없어요. 다만 시트를 직접 쓰게 하면 모든 선생님께 편집 권한을 줘야 해서, 여러 분이 쓸 때는 웹앱을 권해요.</p>
+</section>
+
+<section id="safe">
+  <h2>누가 무엇을 보나</h2>
+  <p class="lead">학생 이름과 생기부 문구가 들어가는 자료라서, 필요한 만큼만 보이게 역할로 나눴어요. 역할은 관리자가 교사명단의 역할·학년·반·부서 칸으로 정해요.</p>
+  <div class="tbl"><table class="roles">
+    <tr><th>역할</th><th>반 화면(학생별 기록)</th><th>행사의 참여 학생·문구</th><th>증빙 사진·문서</th><th>만들기·고치기·지우기</th></tr>
+    <tr><td data-label="역할">담임</td><td data-label="반 화면"><b>자기 반만</b>. 다른 반은 화면에 없고, 열려고 해도 막혀요</td><td data-label="참여 학생·문구">자기 반 학생이면 어느 부서 행사든 다 보여요</td><td data-label="증빙">자기 반 학생을 지정한 자료, 자기 반 학생이 참여한 행사의 ‘행사 전체’ 자료</td><td data-label="만들기·고치기·지우기">부서 칸에 적힌 부서의 행사(예: 2학년부)</td></tr>
+    <tr><td data-label="역할">학년부</td><td data-label="반 화면">그 학년 모든 반</td><td data-label="참여 학생·문구">그 학년 학생이면 다 보여요</td><td data-label="증빙">그 학년 학생 자료</td><td data-label="만들기·고치기·지우기">부서 칸에 적힌 부서의 행사</td></tr>
+    <tr><td data-label="역할">부서 교사</td><td data-label="반 화면">없음</td><td data-label="참여 학생·문구"><b>자기 부서 행사만</b>. 다른 부서 행사는 이름·날짜·인원만</td><td data-label="증빙">자기 부서 행사 자료를 올리고 지움</td><td data-label="만들기·고치기·지우기">자기 부서 행사만. 다른 부서 이름으로는 만들 수 없어요</td></tr>
+    <tr><td data-label="역할">행사 담당 교사<br><small style="font-weight:500">동아리·진탐아 지도교사 등</small></td><td data-label="반 화면">역할대로(담임이면 자기 반)</td><td data-label="참여 학생·문구"><b>자기가 담당 교사로 적힌 행사만</b></td><td data-label="증빙">그 행사 자료를 올리고 지움</td><td data-label="만들기·고치기·지우기">그 행사의 문구·명단 고치기. 지우기와 부서·담당 바꾸기는 그 부서만</td></tr>
+    <tr><td data-label="역할">관리자</td><td data-label="반 화면">전체</td><td data-label="참여 학생·문구">전체</td><td data-label="증빙">전체</td><td data-label="만들기·고치기·지우기">전체, 설정 탭(영역·부서)·교사명단·시트 편집</td></tr>
+  </table></div>
+
+  <div class="checked">
+    <b>실제 구글에서 확인했어요 (2026년 11월 26일)</b>
+    <p>실제 시트와 드라이브에서 관리자·학년부·담임 2명(7반·8반)·부서 교사 2명(진로진학부·학생자치부)으로 들어가 보이는 범위를 살피고, 만들기·고치기·지우기·자료 올리기 35가지를 시험했어요. 모두 위 표대로 나왔어요. 크롬으로 실제 웹앱에 관리자·담임(7반)·부서 교사(진로진학부)로 들어가 화면도 직접 봤어요.</p>
+    <ul>
+      <li>7반 담임은 8반 기록을 못 열고, 8반 담임도 7반을 못 열어요.</li>
+      <li>진로진학부 교사는 반 화면이 없고, 행사 12개 가운데 자기 부서 3개만 참여 학생이 열려요.</li>
+      <li>학생자치부 교사가 진로진학부 행사를 열기·고치기·지우기·자료 올리기를 해 보면 모두 막혀요.</li>
+      <li>7반 학생을 지정해 올린 사진은 7반 담임·학년부·담당 부서만 열리고, 8반 담임은 못 열어요. ‘행사 전체’ 자료는 참여 학생이 있는 반 담임 모두 열 수 있어요.</li>
+      <li>올린 사진·PDF는 관리자 드라이브의 「생기부 수합 증빙 자료」 폴더(비공개)에 들어가고, 지우면 휴지통으로 가요. 명단에 없는 학생을 지정하거나 실행 파일(.exe)을 올리면 막혀요.</li>
+      <li>설정 탭에 부서를 하나 적으면 웹앱 부서 목록에 바로 들어오고, 교사명단에 그 부서가 없는 교사는 그 부서 행사를 만들 수 없어요. 여러 행사를 한 번에 등록할 때도 남의 부서 줄은 걸러져요.</li>
+      <li><b>창체 시수</b>: 학교 창체 누가기록표(2학년 표)를 그대로 복사해 붙여 넣으니 일정 53개(74시간)가 들어갔어요. 담임은 자기 반만 보고 ‘일정 관리’ 단추가 없고, 부서 교사 화면에는 창체 시수 메뉴가 없어요.</li>
+      <li><b>다른 학교 설치</b>: 코드만 들어 있는 ‘사본용 원본’에서 [사본 만들기]로 새로 설치해 봤어요. [처음 설정하기]를 누르자 탭 16개와 가상 예시가 생기고, 웹앱을 배포하자 관리자 화면과 창체 시수가 그대로 나왔어요.</li>
+      <li><b>행사 담당 교사</b>: 진로진학부 행사에 담당 교사로 적힌 창의체험부 선생님은 그 행사만 ‘내가 담당’으로 열어 문구를 저장했고, 다른 진로진학부 행사는 ‘진로진학부 담당’으로 잠겨 있었어요. 그 선생님 화면에는 행사 지우기 단추가 없고 담당 교사 칸이 잠겨 있어요.</li>
+    </ul>
+  </div>
+
+  <h3>알아 두면 좋은 점</h3>
+  <ul>
+    <li><b>한 선생님이 여러 역할을 맡으면</b> 교사명단 한 줄에 역할 하나(관리자·학년부·담임·교사)와 학년·반을 적고, 부서 칸에는 맡은 부서를 쉼표로 모두 적어요. 예) 2학년 7반 담임이면서 진로진학부 부원 → 역할 ‘담임’, 학년 2, 반 7, 부서 ‘진로진학부’. 자기 반 화면과 진로진학부 행사를 함께 다뤄요. 부장·부원은 따로 나누지 않아요(같은 부서면 같은 권한). 학년부장이 담임도 맡으면 역할을 ‘학년부’로 하면 자기 반을 포함해 그 학년 모든 반을 봐요.</li>
+    <li><b>같은 부서 선생님끼리는 그 부서 행사를 모두 봐요.</b> 담당자가 모아서 챙기라고 그렇게 했어요. <b>동아리·진탐아처럼 모든 선생님이 한 반씩 맡고 담당자가 모으는 활동</b>은, 부서가 반마다 행사를 만들고 <b>담당 교사</b> 칸에 지도교사 이름을 적으면 돼요(여러 개 한 번에 등록할 때 7번째 칸). 지도교사는 부서에 넣지 않아도 자기 행사만 열어 문구를 쓰고 증빙을 올리며, 다른 반 학생 문구는 보지 않아요. 담당 부서는 모든 반을 모아 봐요.</li>
+    <li><b>교과 세특처럼 여러 학년·여러 반 학생을 맡는 경우</b>에도 행사(예: ‘2학년 국어 세특 1반~4반’)를 만들어 담당 교사로 적으면, 그 선생님은 그 학생들 문구만 써요. 반 전체 기록(다른 부서 문구)은 담임·학년부·관리자만 봐요.</li>
+    <li><b>행사 목록(행사명·부서·담당·날짜·인원)은 모든 선생님께 보여요.</b> 학생 이름과 문구는 들어 있지 않아요.</li>
+    <li>붙여넣기에서 이름으로 학생을 찾는 기능 때문에, 로그인한 선생님은 학번을 넣으면 그 학생 이름을 확인할 수 있어요. 생기부 문구나 다른 기록은 아니에요.</li>
+    <li><b>창체 시수·출결</b>은 반 화면과 같은 범위예요. 담임은 자기 반, 학년부는 그 학년, 관리자는 전체. 부서 교사는 볼 수 없어요. 창체 일정을 넣고 지우는 건 학년부·관리자만 해요.</li>
+  </ul>
+  <h3>자료 보관과 보안</h3>
+  <ul>
+    <li><b>자료는 학교 구글 계정 안에만 있어요.</b> 시트와 증빙 파일 모두 관리자 드라이브에 있고, 다른 서버로 보내지 않아요.</li>
+    <li><b>시트 편집 권한은 관리자만</b> 가지면 돼요. 다른 선생님들은 웹앱으로만 들어와요. 시트를 다른 선생님과 공유하면 위 표와 상관없이 모든 자료가 보이니, 시트는 공유하지 말고 웹앱 주소만 알려 주세요.</li>
+    <li>웹앱은 <b>선생님마다 다른 접속 코드</b>로 들어와요. 잘못 넣기를 여러 번 하면 10분 동안 막혀요. 학교 구글 워크스페이스라면 코드 없이 학교 계정으로 바로 들어오게 할 수도 있어요.</li>
+    <li>증빙 파일은 「생기부 수합 증빙 자료」 <b>비공개 폴더</b>에 모이고, 웹앱에서는 담당 부서·관리자·참여 학생의 담임만 열 수 있어요.</li>
+    <li><b>나이스에 자동으로 입력하지 않아요.</b> 모아 보고 다듬는 데까지가 이 도구의 몫이에요.</li>
+  </ul>
+</section>
+
+<section id="faq">
+  <h2>묻고 답하기</h2>
+  <div class="tbl"><table>
+    <tr><th style="width:36%">질문</th><th>답</th></tr>
+    <tr><td>돈이 드나요?</td><td>들지 않아요. 구글 시트와 Apps Script는 학교·개인 구글 계정으로 그냥 쓸 수 있어요.</td></tr>
+    <tr><td>학교마다 부서가 보내 주는 자료 모양이 달라요</td><td>알아서 읽고 → 넣기 전에 미리 보여 주고 → 안 맞으면 선생님이 칸을 골라요. 행사 명단(엑셀·CSV·붙여넣기), 여러 행사가 섞인 배정표, 창체 누가기록표, 출결 모두 이렇게 받아요. 한글(HWP)·PDF 파일은 직접 읽지 않으니 표를 구글 시트나 엑셀로 옮겨서 넣어 주세요. 다음 해부터는 부서에 ‘학번·이름·문구’ 세 칸 양식을 주거나 부서가 웹앱에 직접 넣게 하면 모양이 맞춰져요.</td></tr>
+    <tr><td>우리 학교는 영역·부서가 달라요</td><td>설정 탭에서 영역 이름·순서·글자 수 한도와 부서 이름을 고치면 웹앱에도 그대로 반영돼요.</td></tr>
+    <tr><td>행사가 학기 중에 새로 생기면요?</td><td>그때 부서에서 [행사 만들기]로 더하면 돼요. 학년초에 넣어 둔 행사는 ‘예정’에서 ‘완료’로 바꾸면 돼요.</td></tr>
+    <tr><td>전학생이 오면요?</td><td>학생명단에 더하고 메뉴 [학년 전체 행사 명단 맞추기]를 누르면 학년 전체 행사에 들어가요. 문구가 있던 학생 줄은 지우지 않아요.</td></tr>
+    <tr><td>실수로 행사를 지웠어요</td><td>구글 시트의 [파일 → 버전 기록]으로 되살릴 수 있어요.</td></tr>
+    <tr><td>휴대폰으로도 되나요?</td><td>돼요. 웹앱 주소를 휴대폰 브라우저로 열면 화면이 휴대폰에 맞게 바뀌어요.</td></tr>
+    <tr><td>웹앱이 ‘현재 파일을 열 수 없습니다’라며 안 열려요</td><td>크롬 한 창에 구글 계정이 두 개 이상 로그인돼 있으면 생기는 구글 쪽 문제예요. 계정을 하나만 남기거나, 시크릿 창에서 웹앱 주소를 열고 이름·접속 코드로 들어오세요.</td></tr>
+    <tr><td>창체 시수를 맞추려면 학생 결석을 다 넣어야 하나요?</td><td>아니요. 학생 화면에서 빠진 창체만 체크를 끄면 끝이에요. 출결 입력은 체크를 저절로 맞추고 싶을 때만 쓰고, 그때도 창체가 있던 날만 넣으면 돼요.</td></tr>
+    <tr><td>반마다 창체 요일이 다르고, 학사일정으로 자꾸 밀려요</td><td>반마다 창체A 요일·교시를 한 번 정하고, 밀린 주만 [우리 반 일정]에서 실제 한 날로 바꾸면 돼요. 다른 반에는 영향이 없어요. 요일을 안 정해도 시수는 세지만, 출결과 맞춰 보지는 못해요.</td></tr>
+    <tr><td>누가기록표 비고에 적힌 행사 시수(예: 예술제 동아리 7시간)도 들어가나요?</td><td>비고는 메모로만 들어가요. 시수에 넣을 행사는 [일정 관리]에 한 줄 형식(날짜 · 교시 · 영역 · 시간 · 활동)으로 더하고, 빼야 할 일정은 목록에서 ×로 지우면 돼요.</td></tr>
+    <tr><td>창체 시수가 나이스에 바로 들어가나요?</td><td>아니요. 학생별·영역별 시수를 보고 내려받는 데까지예요. 나이스에는 시수표를 보며 입력해요.</td></tr>
+    <tr><td>동아리·진탐아 지도교사가 자기 반 학생만 쓰게 할 수 있나요?</td><td>돼요. 담당 부서가 동아리(진탐아)마다 행사를 만들고 <b>담당 교사</b> 칸에 지도교사 이름을 적으면, 그 선생님은 그 행사만 열어 문구를 써요. 여러 개 한 번에 등록할 때 7번째 칸에 담당 교사를 적으면 수십 개도 한꺼번에 돼요. 이름은 교사명단과 똑같이 적어야 해요.</td></tr>
+    <tr><td>담임이면서 부서원이고 교과도 맡아요</td><td>교사명단 한 줄에 역할 ‘담임’과 학년·반, 부서 칸에 부서를 모두 적으면 돼요. 교과 학생은 교과 행사의 담당 교사로 적히면 그 학생들 문구를 써요.</td></tr>
+  </table></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  화면 그림 속 학생·교사는 모두 지어낸 인물이고, 사진·계획서도 시험용 가상 자료예요. 그림은 2026년 11월 판 기준이에요.
+</div></footer>
+
+</body>
+</html>

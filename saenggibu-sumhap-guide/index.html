@@ -45,6 +45,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
 
 /* 목차 */
 .toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1.5px solid var(--line)}
+section[id],h3[id]{scroll-margin-top:64px} /* 위에 붙은 차례 줄에 제목이 가리지 않게 */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
 .toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
 .toc a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:6px 12px;border-radius:999px}

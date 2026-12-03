@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>부서 출력대 · 포즈클럽</title><link rel="icon" href="./assets/camera.svg"><link rel="stylesheet" href="./studio.css">
+<script defer src="./assets/qrcode.js"></script><script defer src="./student-qr.js"></script>
+<script defer src="./caption-fonts.js"></script><script defer src="./school.js"></script><script defer src="./prints.js"></script><script defer src="./booth-links.js"></script>
+<script defer src="./pickup.js"></script><script defer src="./print-desks.js"></script><script defer src="./print-desk-page.js"></script>
+</head><body class="desk-page">
+<header class="topbar"><div class="shell bar-inner"><a class="brand" href="./"><img src="./assets/camera.svg" alt="" width="36" height="36"><span>Pose Club</span></a><a class="help-button" href="./manual.html#department-print" target="_blank" rel="noopener">출력대 사용법</a></div></header>
+<main class="desk-main shell">
+  <div class="desk-head">
+    <h1 id="deskTitle">부서 출력대</h1>
+    <p id="deskIntro">이 노트북에 연결한 프린터로 학생 사진을 인쇄해요.</p>
+    <button id="deskRetry" type="button" class="btn secondary" hidden>다시 열기</button>
+    <p id="schoolPreset" class="desk-preset" hidden><span class="preset-label">학교에서 정한 설정</span><span id="presetFrame"></span><strong id="presetCapture"></strong></p>
+  </div>
+  <div class="desk-grid">
+    <div class="desk-column">
+      <section id="deskSetupPanel" class="desk-panel desk-step" aria-labelledby="deskSetupTitle" hidden>
+        <h2 id="deskSetupTitle">출력대 정하기</h2>
+        <p id="deskSetupHint" class="tool-hint">프린터를 연결한 이 노트북에서 부서 이름으로 한 번 등록해요. 다음부터는 같은 브라우저에서 고르기만 하면 돼요.</p>
+        <div id="deskControls" class="desk-controls" hidden>
+          <label for="activeDesk">사용할 출력대</label><select id="activeDesk"></select>
+          <label class="share-lock"><input id="deskEnabled" type="checkbox">이 출력대에서 인쇄 허용</label>
+          <p class="tool-hint">용지나 잉크가 떨어지면 체크를 풀어 이 부서의 접수만 잠시 멈추세요.</p>
+          <div id="standaloneTools"><div class="inline-controls"><a class="utility-btn" href="./" target="_blank" rel="noopener">학생용 링크 만들러 가기</a><button type="button" class="utility-btn" id="exportDesk">연결 파일 저장</button></div>
+          <p class="tool-hint">다른 기기에서 학생용 링크를 만들 때는 연결 파일을 보내 주세요. 학생 사진은 이 노트북의 같은 브라우저에서 열 수 있어요.</p></div>
+        </div>
+        <details id="addDesk" class="desk-add">
+          <summary>다른 부서 출력대 추가</summary>
+          <form id="registerDesk" hidden><label for="deskName">부서 이름</label><div class="desk-register"><input id="deskName" type="text" maxlength="32" required placeholder="예) 도서부" autocomplete="off"><button class="btn primary" id="createDesk">이 노트북에 등록</button></div></form>
+        </details>
+        <p id="deskSetupStatus" class="desk-status" role="status" aria-live="polite"></p>
+      </section>
+      <section id="departmentShare" class="desk-panel desk-step" aria-labelledby="departmentShareTitle" hidden>
+        <h2 id="departmentShareTitle">학생용 QR</h2>
+        <p class="tool-hint">부서마다 다른 QR이 나와요. 학생은 이 QR로 들어가 학교 프레임으로 촬영해요.</p>
+        <p class="step-wait">1번에서 출력대를 등록하면 누를 수 있어요.</p>
+        <button id="makeDepartmentQr" class="btn primary" type="button">학생용 QR 띄우기</button><p id="departmentQrStatus" role="status"></p>
+        <div id="departmentQrResult" hidden>
+          <div class="desk-qr"><img id="departmentQrImage" class="student-qr-preview" alt="우리 부서 학생용 입장 QR"><p id="departmentQrExpiry" class="tool-hint"></p></div>
+          <div class="inline-controls"><a id="departmentBoardLink" class="btn primary" target="_blank" rel="noopener">전자칠판에 크게 띄우기</a><button id="copyDepartmentLink" class="btn secondary" type="button">학생 링크 복사</button></div>
+          <p class="desk-tip">칠판 창은 따로 열려요. 칠판이 노트북 화면을 그대로 보여 주면 <kbd>Windows</kbd>+<kbd>P</kbd>에서 <b>확장</b>을 고르고, 칠판 창을 칠판 화면으로 옮겨 <b>전체 화면</b>을 누르세요. 이 운영 화면은 노트북에 남겨 인쇄를 처리해요.</p>
+          <label for="departmentStudentUrl">학생에게 보낼 링크</label><input id="departmentStudentUrl" readonly>
+        </div>
+      </section>
+    </div>
+    <div class="desk-column desk-work">
+      <section id="ticketPanel" class="desk-panel desk-step" aria-labelledby="ticketTitle" hidden>
+        <h2 id="ticketTitle">접수번호로 인쇄</h2>
+        <p class="step-wait">출력대를 등록하면 학생이 보여 준 번호로 사진을 열어 인쇄해요.</p>
+        <form id="ticketForm"><label for="ticketInput">학생이 보여 준 접수번호</label><div class="desk-register"><input id="ticketInput" type="text" inputmode="numeric" maxlength="16" autocomplete="off" placeholder="000-0000-0000" required><button id="lookupTicket" class="btn primary">사진 확인</button></div></form>
+        <p id="deskMessage" class="desk-status" role="status" aria-live="polite"></p>
+        <div id="deskPreview" class="desk-preview" hidden>
+          <div class="inline-controls"><button type="button" class="btn primary" id="deskPrint">사진 인쇄</button><button type="button" class="btn secondary" id="finishTicket">처리 완료</button><button type="button" class="inline-button" id="closePreview">사진 닫기</button></div>
+          <p class="tool-hint">인쇄 창에서 이 노트북에 연결한 프린터와 매수를 고르세요. 출력물을 건넨 뒤 처리 완료를 누르세요.</p>
+          <img id="deskPhoto" alt="확인할 학생의 완성 사진">
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<img id="deskPaper" alt="인쇄용 완성 사진" hidden>
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "Pose Club",
+    "title": "네컷 사진관",
+    "printName": "Pose Club",
+    "captionFont": "auto",
+    "accent": "#722b3d",
+    "logo": ""
+  },
+  "frames": [],
+  "fonts": []
+}

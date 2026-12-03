@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>학교별 사진관 설정 안내</title><link rel="icon" href="./assets/camera.svg"><link rel="stylesheet" href="./studio.css">
+<style>.guide-page{width:min(750px,calc(100% - 36px));margin:34px auto 60px}.guide-page h1{display:block;font-size:clamp(2rem,6vw,3rem);margin:18px 0}.guide-page h2{margin:28px 0 10px;font-size:1.35rem}.guide-page p,.guide-page li{line-height:1.8}.guide-page ol{padding-left:1.5rem}.guide-page a{color:var(--blue);font-weight:650}.guide-page code{font-size:.88em;overflow-wrap:anywhere}.guide-page table{border-collapse:collapse;width:100%}.guide-page th,.guide-page td{border-bottom:1px solid var(--line);padding:7px;text-align:left}</style></head>
+<body><main class="guide-page"><a href="./index.html">사진관 열기</a><h1>우리 학교 사진관 만들기</h1>
+<p>학교 이름과 로고를 넣고 행사에 맞는 프레임을 만들어 보세요. 설정 파일 하나로 다른 반에서도 같은 디자인을 쓸 수 있습니다.</p>
+<h2>이름과 로고 바꾸기</h2><p><strong>사진관 설정</strong>에서 사진관 이름, 첫 화면 제목, 사진 아래 문구를 적으세요. 대표 색과 로고 PNG를 고른 뒤 <strong>설정 적용</strong>을 누릅니다. 로고는 첫 화면과 완성 사진에 들어갑니다.</p>
+<h2>프레임 만들기</h2><ol><li><strong>프레임 추가</strong>를 눌러 이름, 바탕색, 무늬, 글자색을 고르세요. 색과 무늬만 쓸 때는 모든 배치에 적용할 수 있습니다.</li><li>자기 그림을 쓰려면 <strong>직접 그린 PNG 프레임 쓰기</strong>를 열고 배치를 선택하세요. <strong>투명 도안 받기</strong>로 실제 인화 크기의 파일을 받습니다.</li><li>그림 편집기에서 사진 자리를 투명하게 두고 가장자리를 꾸미세요. 투명도를 유지해 PNG로 저장하고 <strong>PNG 올리기</strong>로 불러옵니다.</li><li>미리보기를 보고 <strong>프레임 저장</strong>을 누르세요. 나중에 같은 배치에서 그 프레임을 고르고 <strong>선택 수정</strong>을 누르면 이름, 그림, 색을 바꾸거나 지울 수 있어요.</li></ol>
+<table><thead><tr><th>배치</th><th>도안 크기</th></tr></thead><tbody><tr><td>세로 두컷</td><td>800 × 1224 px</td></tr><tr><td>가로 두컷</td><td>1600 × 720 px</td></tr><tr><td>세로 네컷</td><td>800 × 2216 px</td></tr><tr><td>가로 네컷</td><td>2880 × 660 px</td></tr><tr><td>격자 네컷</td><td>1600 × 1224 px</td></tr><tr><td>한 컷 크게</td><td>1280 × 1300 px</td></tr></tbody></table>
+<h2>다른 교실에 건네기</h2><p><strong>사진관 설정 → 설정 내보내기</strong>를 눌러 <code>school-config.json</code>을 받으세요. 받은 분은 <strong>설정 불러오기 → 설정 적용</strong>을 누르면 됩니다. 로고, 프레임 그림과 추가한 글꼴이 파일 안에 함께 들어갑니다. 촬영 사진은 PNG로 따로 받습니다.</p>
+<p><a href="./examples/festival.json" download="school-config.json">축제용 예제 설정 받기</a></p>
+<h2 id="design">학교 색과 프레임 디자인</h2>
+<p>첫 화면의 <strong>사진관 설정</strong>에서 대표 색과 로고를 바꿀 수 있어요. 테두리를 직접 디자인하려면 <strong>+ 프레임 추가 → 직접 그린 PNG 프레임 쓰기</strong>에서 배치에 맞는 도안을 받으세요. 도안과 같은 크기로 작업하고 사진 칸은 투명하게 둔 뒤 PNG를 올리면 됩니다.</p>
+<h2 id="student-link">학생에게 촬영 링크 보내기</h2>
+<p>학생은 선생님이 고른 촬영 방식·장수·카운트다운으로 시작해요. 학생이 이 설정을 바꾸지 못하게 하려면 링크를 만들기 전에 <strong>학생 촬영 설정 잠금</strong>을 체크하세요. 링크를 만든 뒤 잠금 여부를 바꾸려면 새 링크를 만들어 보내세요. <a href="./manual.html#school">학생용 링크 사용설명서</a></p>
+<p>프레임의 칸 수보다 많이 찍으면 마음에 드는 사진을 고를 수 있어요. 미리보기에서 두 칸을 눌러 자리를 바꾸거나 <strong>이 칸의 구도 조정</strong>을 열어 위치를 맞춰 보세요. <a href="./manual.html">촬영과 손글씨 사용설명서</a></p>
+<ol><li><strong>사진관 설정</strong>에서 하단 문구와 글꼴을 고르고 <strong>설정 적용</strong>을 누르세요.</li><li>첫 화면에서 사진 배치와 프레임을 고른 뒤 <strong>학생용 링크 만들기 → 링크 복사</strong>를 누르세요. <strong>학생 화면 열기</strong>로 먼저 확인할 수 있어요.</li><li>링크를 받은 학생은 로그인 없이 <strong>카메라 열기</strong>를 눌러 그 프레임으로 촬영할 수 있어요.</li></ol>
+<p>링크는 30일 동안 유효해요. 학교 로고, 선택한 프레임 그림과 글꼴이 링크를 가진 사람에게 전달돼요. 사진관 설정을 바꾼 뒤에는 새 링크를 만들어 보내세요.</p>
+<h2 id="fonts">사진 아래 문구에 학교 글꼴 쓰기</h2>
+<ol><li>첫 화면에서 <strong>사진관 설정</strong>을 열고 <strong>사진 아래에 들어갈 문구</strong>에 행사명이나 학교 이름을 입력하세요.</li><li><strong>사진 아래 문구 글꼴</strong>에서 기본 글꼴을 고르거나, <strong>글꼴 파일 추가</strong>로 TTF, OTF, WOFF, WOFF2 파일을 고르세요. 파일 하나는 20MB까지 지원합니다.</li><li>입력한 문구의 미리보기를 보고 <strong>설정 적용</strong>을 누르세요. 촬영 뒤 꾸미기 화면에서 문구를 바꿔도 선택한 글꼴이 적용됩니다. PNG와 QR로 받는 사진에 글씨 모양이 함께 담깁니다.</li></ol>
+<p>글꼴과 선택은 이 브라우저에 저장됩니다. 다른 기기로 옮길 때 <strong>설정 내보내기</strong>를 누르면 추가한 글꼴 파일도 함께 담깁니다. 다른 학교에 건넬 때는 공유할 수 있는 글꼴을 사용하세요. 전체 학교 설정은 64MB까지 가능합니다.</p>
+<p>추가한 글꼴을 정리하려면 목록에서 고르고 <strong>선택한 글꼴 빼기 → 설정 적용</strong>을 누르세요.</p>
+<h2 id="pickup">휴대폰으로 사진 받기</h2>
+<p>꾸미기 화면에서 <strong>QR로 받기</strong>를 누르고 휴대폰 기본 카메라로 코드를 찍으세요. 수신 화면에서 <strong>휴대폰에 사진 저장</strong>을 누르면 원본 PNG를 받습니다. QR을 만들 때만 암호화한 완성 사진을 잠시 올리고, 사진을 받을 수 있는 시간은 10분입니다. 시간이 지나면 촬영 화면에 남아 있는 완성 사진으로 새 QR을 만들 수 있어요. 이미 내려받은 파일은 기기에 남습니다.</p>
+<h2>어디에 저장되나요?</h2><p><strong>교실 실행판</strong>은 실행 파일 옆에 설정을 보관합니다. 실행 파일을 옮길 때 <code>school-config.json</code>도 함께 가져가세요. 같은 와이파이의 휴대폰은 QR로 완성 사진을 받을 수 있습니다.</p>
+<p><strong>웹 주소</strong>에서 바꾼 설정은 같은 브라우저에 남습니다. 학교 전체 기본값으로 쓰려면 소스의 <code>web/school-config.json</code>을 내보낸 파일로 바꾼 뒤 배포하세요. 기존에 설정을 바꾼 기기는 같은 파일을 불러와 적용하세요. GitHub Pages 같은 정적 호스팅에서는 촬영한 기기에 PNG를 저장합니다.</p></main></body></html>

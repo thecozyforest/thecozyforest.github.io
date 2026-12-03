@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "봄날 사진관",
+    "title": "봄 축제 네컷",
+    "printName": "우리의 봄 축제",
+    "accent": "#397455",
+    "logo": ""
+  },
+  "frames": [
+    {
+      "id": "spring-check",
+      "name": "봄 소풍",
+      "paper": "#eff6db",
+      "ink": "#284a38",
+      "accent": "#a5c787",
+      "pattern": "check",
+      "layout": "all",
+      "overlay": ""
+    },
+    {
+      "id": "spring-flower",
+      "name": "꽃길 네컷",
+      "paper": "#ffe9ef",
+      "ink": "#683c50",
+      "accent": "#db8da4",
+      "pattern": "flower",
+      "layout": "all",
+      "overlay": ""
+    }
+  ]
+}

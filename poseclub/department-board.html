@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>학생 입장 QR · 포즈클럽</title><link rel="stylesheet" href="./studio.css"><link rel="icon" href="./assets/camera.svg">
+<script defer src="./assets/qrcode.js"></script><script defer src="./student-qr.js"></script><script defer src="./print-desks.js"></script><script defer src="./booth-links.js"></script><script defer src="./department-board.js"></script></head>
+<body class="department-board">
+<button id="boardFullscreen" class="board-fullscreen" type="button" hidden>전체 화면</button>
+<main class="board-qr-layout">
+  <img id="studentBoardQr" alt="이 부서의 학생 입장 QR 코드" hidden>
+  <div class="board-qr-instructions">
+    <p id="boardBrand" class="board-brand" hidden></p>
+    <h1 id="boardTitle">학생 입장 QR</h1>
+    <p id="boardMessage" role="status">QR을 준비하고 있어요.</p>
+    <ol id="boardSteps" class="board-steps" hidden>
+      <li>휴대폰 카메라로 QR을 찍고 뜬 링크를 눌러요.</li>
+      <li>카메라를 허용하고 찍은 뒤 꾸며요.</li>
+      <li><span id="boardPrintStep">인쇄하려면 접수번호를 담당자에게 보여 줘요.</span></li>
+    </ol>
+    <p id="boardAbout" class="board-about" hidden></p>
+  </div>
+</main></body></html>

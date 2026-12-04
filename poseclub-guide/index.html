@@ -10,7 +10,7 @@ header{border-bottom:1px solid #9d8b7e;padding:6px 0 24px}header>p{margin:.4em 0
 h1,h2,h3{font-family:Georgia,"Batang","AppleMyungjo",serif;line-height:1.3}h1{font-size:clamp(2.2rem,6vw,3.3rem);margin:0}
 h2{margin:0 0 .55em;font-size:1.55rem}h3{margin:1.5em 0 .4em;font-size:1.15rem}
 .brand{font:italic bold 1.45rem Georgia,serif;color:#722b3d;margin:0 0 12px}a{color:#722b3d;text-underline-offset:3px}
-.actions{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.addresses{margin:.8rem 0 0;font-size:.85rem;color:#5f5650}.button{padding:7px 16px;border-radius:5px;background:#722b3d;color:white;text-decoration:none;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.addresses{margin:.8rem 0 0;font-size:.85rem;color:#5f5650}.credit{margin-top:48px;padding-top:16px;border-top:1px solid #e2d9d1;font-size:.85rem;color:#5f5650}.button{padding:7px 16px;border-radius:5px;background:#722b3d;color:white;text-decoration:none;font-weight:600}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:22px 0 6px;padding:0;list-style:none}
 .roles li{margin:0}.roles a{display:block;height:100%;padding:13px 14px;border:1px solid #ddd3cb;border-radius:8px;background:#fffdfa;color:inherit;text-decoration:none}.roles a:hover{border-color:#722b3d}
 .roles b{display:block;color:#722b3d}.roles span{display:block;font-size:.88rem;color:#5f5650;line-height:1.55;margin-top:3px}
@@ -31,7 +31,7 @@ kbd{padding:1px 6px;border:1px solid #cfc5bc;border-bottom-width:2px;border-radi
 table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{padding:9px 8px;text-align:left;vertical-align:top;border-bottom:1px solid #dbd1c8}th{background:#f2e9e5}
 dl{margin:12px 0}dt{font-weight:700;margin-top:14px}dd{margin:4px 0 0}
 @media(max-width:640px){.flow{grid-template-columns:1fr 1fr}nav strong{width:100%}}
-@media print{body{background:white;font-size:10pt}main{max-width:none;padding:0}nav,.actions,.roles{display:none}h2{break-after:avoid}tr,li,.callout,.flow{break-inside:avoid}}
+@media print{body{background:white;font-size:10pt}.credit{margin-top:16px}main{max-width:none;padding:0}nav,.actions,.roles{display:none}h2{break-after:avoid}tr,li,.callout,.flow{break-inside:avoid}}
 </style>
 </head><body><main><p class="brand">Pose Club</p>
 <header><h1>사진관 사용설명서</h1><p>학교 행사에 사진관을 열 때부터 학생이 완성 사진을 받거나 인쇄해 갈 때까지.</p>
@@ -152,4 +152,5 @@ dl{margin:12px 0}dt{font-weight:700;margin-top:14px}dd{margin:4px 0 0}
 <dt>학생 화면에 ‘출력이 잠시 중지됐어요’가 떠요</dt><dd>담당자가 <strong>이 출력대에서 인쇄 허용</strong>을 끈 상태예요. 다시 체크하면 학생이 같은 화면에서 접수번호를 받을 수 있어요.</dd>
 <dt id="addresses">사진관 주소가 두 개예요 / 한쪽 주소가 열리지 않아요</dt><dd>같은 사진관이 <strong>thecozyforest.github.io/dochis-storage/poseclub</strong>와 예비 주소 <strong>poseclub-school-booth.web.app</strong>에 함께 있어요. 학교 링크·학생 QR·인쇄 접수는 어느 주소에서 만들어도 똑같이 쓸 수 있어요. 다만 사진관 설정(학교 이름·프레임·글꼴)과 부서 출력대 등록은 연 주소의 브라우저에 따로 저장되니, 한 행사는 한 주소로 준비하고 운영하세요. 한쪽 주소가 열리지 않으면 다른 주소에서 같은 학교 설정 파일을 불러오고, 부서는 출력대를 다시 등록해 새 QR을 띄우세요.</dd>
 <dt>노트북을 바꾸거나 브라우저 데이터를 지웠어요</dt><dd>출력대는 등록한 브라우저에만 있어요. 새 노트북에서 같은 운영 링크로 출력대를 등록하고 새 QR을 띄우세요. 예전 QR로 받은 번호는 새 출력대에서 열리지 않아요.</dd></dl></section>
+<footer class="credit">만든 사람 도치쌤 · 버그 제보·문의는 <a href="https://www.instagram.com/thecozyforest/">인스타그램 @thecozyforest</a> 메시지로 보내 주세요. 다른 도구는 <a href="https://dorms.school/%EB%B3%B4%EB%93%9C%EB%9D%BC%EC%9A%B4%EA%B3%A0%EC%8A%B4%EB%8F%84%EC%B9%98">도름스 @보드라운고슴도치</a>에서 볼 수 있어요.</footer>
 </main></body></html>
